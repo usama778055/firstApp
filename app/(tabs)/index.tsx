@@ -44,12 +44,8 @@ export default function App() {
   const [years, setYears] = useState("");
   const [current, setNewDate] = useState("");
   const [birthDate, setBirthDate] = useState(0);
-  const today = new Date();
-
-    var currentday = today.getDate();
-    const currentmonth = today.getMonth() + 1;
-    const currentyear = today.getFullYear();
-    let age = currentyear - parseInt(year);
+  
+    
     
 
   const handleSave = () => {
@@ -57,8 +53,27 @@ export default function App() {
     setDays(day);
     setMonths(month);
     setYears(year);
+    const today = new Date();
+  const birthDates = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+  
+
+    var currentday = today.getDate();
+    const currentmonth = today.getMonth() + 1;
+    const currentyear = today.getFullYear();
+    let age = today.getFullYear() - birthDates.getFullYear();
+    // let age = currentyear - parseInt(year);
+    
+    if (
+      today.getMonth() == birthDates.getMonth() && today.getDate() < birthDates.getDate())
+    {
+      age  = age - 1;
+    }
     setNewDate(`${currentday}/${currentmonth}/${currentyear}`);
     setBirthDate(age);
+    setName('');
+    setDay('');
+    setMonth('');
+    setYear('');
   };
 
   return (
@@ -83,7 +98,7 @@ export default function App() {
 
       <TextInput
         style={styles.input}
-        placeholder="Type your father name here"
+        placeholder="type here"
         value={day}
         onChangeText={text => setDay(text)} // live update of state
       />
